@@ -1,0 +1,44 @@
+-- NvChad defaults: base on_attach, capabilities, on_init
+require("nvchad.configs.lspconfig").defaults()
+
+local nvlsp = require("nvchad.configs.lspconfig")
+
+-- Lista de servidores (API nueva vim.lsp.config — Neovim 0.11+)
+-- biome se maneja por CLI via conform.nvim, NO es lspconfig server.
+vim.lsp.config("html", {
+  on_attach = nvlsp.on_attach,
+  capabilities = nvlsp.capabilities,
+})
+
+vim.lsp.config("cssls", {
+  on_attach = nvlsp.on_attach,
+  capabilities = nvlsp.capabilities,
+})
+
+vim.lsp.config("ts_ls", {
+  on_attach = nvlsp.on_attach,
+  capabilities = nvlsp.capabilities,
+})
+
+vim.lsp.config("emmet_ls", {
+  on_attach = nvlsp.on_attach,
+  capabilities = nvlsp.capabilities,
+})
+
+vim.lsp.config("eslint", {
+  on_attach = nvlsp.on_attach,
+  capabilities = nvlsp.capabilities,
+})
+
+vim.lsp.config("tailwindcss", {
+  on_attach = nvlsp.on_attach,
+  capabilities = nvlsp.capabilities,
+})
+
+-- Habilitar los servidores configurados arriba
+vim.lsp.enable("html", true)
+vim.lsp.enable("cssls", true)
+vim.lsp.enable("ts_ls", true)
+vim.lsp.enable("emmet_ls", true)
+vim.lsp.enable("eslint", true)
+vim.lsp.enable("tailwindcss", true)
