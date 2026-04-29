@@ -5,7 +5,18 @@ local lspconfig = require "lspconfig"
 local nvlsp = require "nvchad.configs.lspconfig"
 
 -- Lista de servidores básicos
-local servers = { "html", "cssls", "ts_ls", "emmet_ls", "eslint", "tailwindcss", "biome" }
+local servers = {
+  "html",
+  "cssls",
+  "ts_ls",
+  "emmet_ls",
+  "eslint",
+  "tailwindcss",
+  -- biome: NO es lspconfig server. Es CLI standalone.
+  --   Instala con: npm install -g @biomejs/biome
+  --   Formateo se maneja via conform.nvim (ya configurado).
+  -- "biome",
+}
 
 for _, lsp in ipairs(servers) do
   lspconfig[lsp].setup {

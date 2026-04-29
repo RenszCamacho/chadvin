@@ -5,7 +5,6 @@ return {
     opts = require "configs.conform",
   },
 
-  -- These are some examples, uncomment them if you want to see them work!
   {
     "neovim/nvim-lspconfig",
     config = function()
@@ -46,92 +45,19 @@ return {
       "LazyGitFilter",
       "LazyGitFilterCurrentFile",
     },
-    -- optional for floating window border decoration
     dependencies = {
       "nvim-lua/plenary.nvim",
     },
   },
 
-  -- {
-  --   "yetone/avante.nvim",
-  --   event = "VeryLazy",
-  --   lazy = false,
-  --   version = false,
-  --   opts = {
-  --     provider = "claude",
-  --     providers = {
-  --       claude = {
-  --         endpoint = "https://api.anthropic.com",
-  --         model = "claude-3-5-sonnet-20241022",
-  --         api_key_name = "ANTHROPIC_API_KEY",
-  --         extra_request_body = {
-  --           temperature = 0,
-  --           max_tokens = 4096,
-  --         },
-  --       },
-  --     },
-  --     mappings = {
-  --       submit = {
-  --         normal = "<CR>",
-  --         insert = "<C-s>",
-  --       },
-  --     },
-  --   },
-  --   build = "make",
-  --   dependencies = {
-  --     "nvim-treesitter/nvim-treesitter",
-  --     "stevearc/dressing.nvim",
-  --     "nvim-lua/plenary.nvim",
-  --     "MunifTanjim/nui.nvim",
-  --     "nvim-tree/nvim-web-devicons",
-  --     {
-  --       "HakonHarnes/img-clip.nvim",
-  --       event = "VeryLazy",
-  --       opts = {
-  --         default = {
-  --           embed_image_as_base64 = false,
-  --           prompt_for_file_name = false,
-  --           drag_and_drop = {
-  --             insert_mode = true,
-  --           },
-  --         },
-  --       },
-  --     },
-  --     {
-  --       "MeanderingProgrammer/render-markdown.nvim",
-  --       opts = {
-  --         file_types = { "markdown", "Avante" },
-  --       },
-  --       ft = { "markdown", "Avante" },
-  --     },
-  --   },
-  -- },
-
-  -- {
-  --   "yetone/avante.nvim",
-  --   event = "VeryLazy",
-  --   dependencies = {
-  --     "stevearc/dressing.nvim",
-  --     "nvim-lua/plenary.nvim",
-  --     "MunifTanjim/nui.nvim",
-  --     "nvim-tree/nvim-web-devicons",
-  --     "HakonHarnes/img-clip.nvim",
-  --   },
-  --   config = function()
-  --     require("configs.avante").setup()
-  --   end,
-  -- },
-
   {
     "MeanderingProgrammer/render-markdown.nvim",
     dependencies = {
       "nvim-treesitter/nvim-treesitter",
-      "nvim-tree/nvim-web-devicons", -- o mini.icons si prefieres mini.nvim
+      "nvim-tree/nvim-web-devicons",
     },
     ft = { "markdown" },
-    opts = {
-      -- Configuración opcional, puedes dejarlo vacío o añadir ajustes más adelante
-    },
+    opts = {},
   },
 
   {
@@ -142,14 +68,14 @@ return {
     },
     opts = {
       window = {
-        width = 0.75, -- 75% del ancho
-        height = 0.9, -- 90% del alto
+        width = 0.75,
+        height = 0.9,
       },
       plugins = {
         options = {
-          laststatus = 0, -- ocultar barra de estado
+          laststatus = 0,
         },
-        tmux = { enabled = false }, -- si usas tmux, pon true si quieres integración
+        tmux = { enabled = false },
       },
     },
   },
