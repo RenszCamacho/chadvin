@@ -31,7 +31,25 @@ map("n", "<leader>ca", vim.lsp.buf.code_action, { desc = "LSP Code Actions", nor
 map(
   "n",
   "<leader>co",
-  '<cmd>lua vim.lsp.buf.execute_command({ command = "_typescript.organizeImports", arguments = { vim.api.nvim_buf_get_name(0) } })<CR>',
+  function()
+    local clients = vim.lsp.get_active_clients { bufnr = 0 }
+    local has_organize = false
+    for _, client in ipairs(clients) do
+      local actions = client.server_capabilities.codeActionProvider
+      if actions then
+        has_organize = true
+        break
+      end
+    end
+    if has_organize then
+      vim.lsp.buf.code_action {
+        apply = true,
+        context = { only = { "source.organizeImports" }, diagnostics = {} },
+      }
+    else
+      vim.notify("No LSP server supports organize imports", vim.log.levels.WARN)
+    end
+  end,
   { desc = "Organize Imports", noremap = true, silent = true }
 )
 
