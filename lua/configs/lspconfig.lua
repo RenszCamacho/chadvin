@@ -1,10 +1,10 @@
--- Cargar configuración por defecto de NvChad
+-- Cargar defaults de NvChad: vim.lsp.config global, lua_ls, diagnostic_config
 require("nvchad.configs.lspconfig").defaults()
 
-local lspconfig = require "lspconfig"
-local nvlsp = require "nvchad.configs.lspconfig"
+local nvlsp = require("nvchad.configs.lspconfig")
 
--- Lista de servidores básicos
+-- Servidores extra usando la API nueva (vim.lsp.config + vim.lsp.enable)
+-- No usar require('lspconfig')[server].setup — está deprecated en nvim 0.11+
 local servers = {
   "html",
   "cssls",
@@ -12,16 +12,13 @@ local servers = {
   "emmet_ls",
   "eslint",
   "tailwindcss",
-  -- biome: NO es lspconfig server. Es CLI standalone.
-  --   Instala con: npm install -g @biomejs/biome
-  --   Formateo se maneja via conform.nvim (ya configurado).
-  -- "biome",
 }
 
-for _, lsp in ipairs(servers) do
-  lspconfig[lsp].setup {
+for _, name in ipairs(servers) do
+  vim.lsp.config(name, {
     on_attach = nvlsp.on_attach,
-    on_init = nvlsp.on_init,
     capabilities = nvlsp.capabilities,
-  }
+    on_init = nvlsp.on_init,
+  })
+  vim.lsp.enable(name, true)
 end
